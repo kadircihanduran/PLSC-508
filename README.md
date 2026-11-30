@@ -76,7 +76,7 @@ Methods tutorial for the lecture *Graph Neural Networks for Prediction* (Decembe
 - **Forecasting:** predicting the 114th House from earlier Houses, for returning members and for freshmen, with persistence, static models and a spatio-temporal GNN (GConvGRU from PyTorch Geometric Temporal) trained on the 105th-113th Houses.
 - **Node classification:** recovering legislators' party from their ties alone.
 
-**How to run.** Click **Open in Colab** above, then choose *Runtime → Run all*. A free CPU runtime is enough. The first cell installs PyTorch Geometric and PyTorch Geometric Temporal, and the notebook reads the data file directly from this repository, so nothing needs to be downloaded or uploaded. A full run takes roughly 25 minutes; setting `N_SPLITS = 2` in the setup cell shortens it. All random steps derive from one seed (`SEED = 19880106`).
+**How to run.** Click **Open in Colab** above, then choose *Runtime → Run all*. A free CPU runtime is enough. The first cell installs PyTorch Geometric and PyTorch Geometric Temporal, and the notebook reads the data file directly from this repository, so nothing needs to be downloaded or uploaded. A full run takes roughly 30 minutes; setting `N_SPLITS = 2` in the setup cell shortens it. All random steps derive from one seed (`SEED = 19880106`).
 
 | File | Role |
 |---|---|
