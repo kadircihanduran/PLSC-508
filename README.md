@@ -1,6 +1,8 @@
 # PLSC 508
 
-Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, statistical network models and a replication study.
+Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, statistical network models, a methods tutorial on graph neural networks and a replication study.
+
+[![Shortcut to Tutorial](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kadircihanduran/PLSC-508/blob/main/GNN%20Tutorial/PLSC508_GNN_tutorial_Duran.ipynb)
 
 ## Contents
 
@@ -8,6 +10,7 @@ Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, stat
 |---|---|---|---|
 | [Homework 1](#homework-1) | Network visualisation and descriptive measures | Swiss climate policy network | Python |
 | [Homework 2](#homework-2) | CUG, QAP, ERGM and latent space models, compared | Bonobo grooming network | R |
+| [GNN Tutorial](#gnn-tutorial) | Methods tutorial: graph neural networks for prediction | U.S. House cosponsorship networks (Neal 2020) | Python (Google Colab) |
 | [Final Project](#final-project) | Research proposal update and replication of Cranmer et al. (2017) | Swiss climate policy network | R, LaTeX |
 
 ## Repository layout
@@ -22,6 +25,9 @@ PLSC-508/
 │   ├── Kadir Cihan Duran - PLSC 508 HW2.pdf
 │   ├── Kadir Cihan Duran - PLSC 508 HW2 code.R
 │   └── data/                bonobo_nodes.csv, bonobo_grooming_edges.csv
+├── GNN Tutorial/
+│   ├── PLSC508_GNN_tutorial_Duran.ipynb
+│   └── congress_cosponsorship_H096_H105_to_H114.xlsx
 └── Final Project/
     ├── replicate_Cranmer2017.R
     ├── check_lsm_transposed.R
@@ -57,6 +63,29 @@ Four methods applied to one network, and a comparison of whether they agree: con
 **Data source:**
 - Torfs, J. R. R., Stevens, J. M. G., Verspeek, J., Laméris, D. W., Guéry, J.-P., Eens, M., & Staes, N. (2023). Multi-group analysis of grooming network position in a highly social primate. *PLoS ONE, 18*(4), e0284361. https://doi.org/10.1371/journal.pone.0284361
 - Network curated in the Animal Social Network Repository: Sah, P., Méndez, J. D., & Bansal, S. (2019). A multi-species repository of social networks. *Scientific Data, 6*, 44. File `Network_1027.graphml`, github.com/bansallab/asnr, commit 3678a65. The two CSV files are a direct conversion of that file.
+
+---
+
+## GNN Tutorial
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kadircihanduran/PLSC-508/blob/main/GNN%20Tutorial/PLSC508_GNN_tutorial_Duran.ipynb)
+
+Methods tutorial for the lecture *Graph Neural Networks for Prediction* (December 1, 2026). It applies graph neural networks to the signed bill cosponsorship networks of the U.S. House from Neal (2020) and compares them with classical benchmarks:
+
+- **Link prediction:** who collaborates with whom in the 114th House (2015-16). GCN, GraphSAGE, GAT and graph autoencoders, including one with a latent-space-model decoder, against dyadic logits and a random forest; scored by AUC, average precision and log loss.
+- **Forecasting:** predicting the 114th House from earlier Houses, for returning members and for freshmen, with persistence, static models and a spatio-temporal GNN (GConvGRU from PyTorch Geometric Temporal) trained on the 105th-113th Houses.
+- **Node classification:** recovering legislators' party from their ties alone.
+
+**How to run.** Click **Open in Colab** above, then choose *Runtime → Run all*. A free CPU runtime is enough. The first cell installs PyTorch Geometric and PyTorch Geometric Temporal, and the notebook reads the data file directly from this repository, so nothing needs to be downloaded or uploaded. A full run takes roughly 25 minutes; setting `N_SPLITS = 2` in the setup cell shortens it. All random steps derive from one seed (`SEED = 19880106`).
+
+| File | Role |
+|---|---|
+| `PLSC508_GNN_tutorial_Duran.ipynb` | The tutorial: code, results and explanations, with outputs from a full run. |
+| `congress_cosponsorship_H096_H105_to_H114.xlsx` | Merged data: Neal's signed cosponsorship networks with Voteview DW-NOMINATE scores for the 96th House (1979-80) and the 105th-114th Houses (1997-2016). One `nodes_` and one `edges_` sheet per House; the `readme` sheet documents the merge. |
+
+**Data sources:**
+- Neal, Z. P. (2020). A sign of the times? Weak and strong polarization in the U.S. Congress, 1973-2016. *Social Networks, 60*, 103-112. https://doi.org/10.1016/j.socnet.2018.07.007. Data: https://figshare.com/articles/A_Sign_of_the_Times/8096429 (CC-BY 4.0).
+- Lewis, J. B., Poole, K., Rosenthal, H., Boche, A., Rudkin, A., & Sonnet, L. *Voteview: Congressional Roll-Call Votes Database*. https://voteview.com/ (file `HSall_members.csv`).
 
 ---
 
