@@ -2,8 +2,6 @@
 
 Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, statistical network models, a methods tutorial on graph neural networks and a replication study.
 
-[![Shortcut to Tutorial](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kadircihanduran/PLSC-508/blob/main/GNN%20Tutorial/PLSC508_GNN_tutorial_Duran.ipynb)
-
 ## Contents
 
 | Part | Topic | Data | Language |
