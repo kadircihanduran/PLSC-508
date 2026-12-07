@@ -1,0 +1,5 @@
+"W","rho1_W1","AIC_W1","rho2_W2","AIC_W2"
+"Alliance, row-normalised (main)","0.048 (0.045)","171.3","0.190 (0.201)","171.6"
+"Alliance, raw (sum of allies)","-0.009 (0.011)","171.7","0.016 (0.027)","172.1"
+"Alliance, structural equivalence (cosine)","0.222 (0.125)","169.4","0.325 (0.269)","171.2"
+"5 nearest countries, row-normalised","0.188 (0.080)","167.1","0.531 (0.131)","161.8"

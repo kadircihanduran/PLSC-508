@@ -1,0 +1,7 @@
+"Method","Uses_network","Estimate","Supports_alliance_influence"
+"Network effects model, alliance W (2012)","alliances","0.048 (0.045)","no"
+"Network disturbances model, alliance W (2012)","alliances","0.190 (0.201)","no"
+"Network disturbances model, 5 nearest countries (2012)","geography","0.531 (0.131)","no (regional clustering)"
+"Panel: allies' conflict last month (country and month FE)","alliances","0.066 (0.028)","weakly"
+"Panel: allies' conflict last month, net of nearest countries","alliances and geography","0.036 (0.030)","no"
+"Split-halves test, first differences","no","0.034 (p = 0.19)","no (limited power)"

@@ -1,0 +1,5 @@
+"Series","Periods","Mean_signal","Q05","Q95","p_value","Mean_own_lag"
+"Levels, Feb 2005 - Dec 2012",95,-0.214,-0.374,-0.031,0.983,0.359
+"First differences, Feb 2005 - Dec 2012",94,0.034,-0.035,0.097,0.19,-0.406
+"First differences, first 48 months",47,0.021,-0.081,0.109,0.353,-0.418
+"First differences, first 24 months",23,-0.035,-0.182,0.085,0.632,-0.479
