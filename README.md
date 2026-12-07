@@ -1,6 +1,6 @@
 # PLSC 508
 
-Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, statistical network models, a methods tutorial on graph neural networks and a replication study.
+Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, statistical network models, influence and contagion in networks, a methods tutorial on graph neural networks and a replication study.
 
 ## Contents
 
@@ -8,6 +8,7 @@ Coursework for **PLSC 508** (Penn State, Fall 2026): network visualisation, stat
 |---|---|---|---|
 | [Homework 1](#homework-1) | Network visualisation and descriptive measures | Swiss climate policy network | Python |
 | [Homework 2](#homework-2) | CUG, QAP, ERGM and latent space models, compared | Bonobo grooming network | R |
+| [Homework 3](#homework-3) | Influence, contagion and interference: network autocorrelation models, split-halves test, randomized experiment design | International material conflict and alliances (Minhas and Hoff 2026) | R |
 | [GNN Tutorial](#gnn-tutorial) | Methods tutorial: graph neural networks for prediction | U.S. House cosponsorship networks (Neal 2020) | Python (Google Colab) |
 | [Final Project](#final-project) | Research proposal update and replication of Cranmer et al. (2017) | Swiss climate policy network | R, LaTeX |
 
@@ -23,6 +24,11 @@ PLSC-508/
 │   ├── Kadir Cihan Duran - PLSC 508 HW2.pdf
 │   ├── Kadir Cihan Duran - PLSC 508 HW2 code.R
 │   └── data/                bonobo_nodes.csv, bonobo_grooming_edges.csv
+├── Homework 3/
+│   ├── Kadir Cihan Duran - PLSC 508 HW3.pdf
+│   ├── Kadir Cihan Duran - PLSC 508 HW3.R
+│   ├── data/                socRegData.rda
+│   └── results/             tables (.csv) and figures (.png)
 ├── GNN Tutorial/
 │   ├── PLSC508_GNN_tutorial_Duran.ipynb
 │   └── congress_cosponsorship_H096_H105_to_H114.xlsx
@@ -61,6 +67,22 @@ Four methods applied to one network, and a comparison of whether they agree: con
 **Data source:**
 - Torfs, J. R. R., Stevens, J. M. G., Verspeek, J., Laméris, D. W., Guéry, J.-P., Eens, M., & Staes, N. (2023). Multi-group analysis of grooming network position in a highly social primate. *PLoS ONE, 18*(4), e0284361. https://doi.org/10.1371/journal.pone.0284361
 - Network curated in the Animal Social Network Repository: Sah, P., Méndez, J. D., & Bansal, S. (2019). A multi-species repository of social networks. *Scientific Data, 6*, 44. File `Network_1027.graphml`, github.com/bansallab/asnr, commit 3678a65. The two CSV files are a direct conversion of that file.
+
+---
+
+## Homework 3
+
+Does a country initiate more material conflict when its allies did so the month before? The homework separates influence from selection into ties, homophily and common exposure, using a panel of 100 countries over 95 months (February 2005 – December 2012):
+
+| File or folder | Role |
+|---|---|
+| `Kadir Cihan Duran - PLSC 508 HW3.pdf` | The write-up: answers to each question, with results and interpretation. |
+| `Kadir Cihan Duran - PLSC 508 HW3.R` | The one script that produces every table and figure in the write-up. |
+| `data/socRegData.rda` | The replication data of Minhas and Hoff (2026), unchanged: monthly ICEWS material conflict counts between countries, Correlates of War alliances, minimum distance, Polity and log GDP. |
+| `results/` | Tables 1–5 (`.csv`) and Figures 1–3 (`.png`). |
+
+**Data source:**
+- Minhas, S., & Hoff, P. D. (2026). Decomposing network influence: Social influence regression. *Political Analysis, 34*, 217-236. https://doi.org/10.1017/pan.2025.10013. Data: Harvard Dataverse, https://doi.org/10.7910/DVN/VTFDX6 (file `socRegData.rda`).
 
 ---
 
